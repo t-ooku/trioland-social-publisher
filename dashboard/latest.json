@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-27",
-  "ga4Date": "2026-11-26",
-  "gscDate": "2026-11-24",
+  "updatedAt": "2026-11-30",
+  "ga4Date": "2026-11-29",
+  "gscDate": "2026-11-27",
   "ga4Timezone": "Asia/Tokyo",
   "gscTimezone": "America/Los_Angeles",
   "sites": [
@@ -512,25 +512,88 @@
         3,
         3
       ]
+    },
+    {
+      "date": "2026-11-27",
+      "corp": [
+        40,
+        34,
+        46,
+        89
+      ],
+      "hoiku": [
+        18,
+        12,
+        22,
+        30
+      ],
+      "after": [
+        3,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "corp": [
+        16,
+        14,
+        19,
+        26
+      ],
+      "hoiku": [
+        6,
+        4,
+        8,
+        8
+      ],
+      "after": [
+        2,
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "corp": [
+        17,
+        16,
+        17,
+        19
+      ],
+      "hoiku": [
+        4,
+        3,
+        4,
+        5
+      ],
+      "after": [
+        2,
+        2,
+        2,
+        3
+      ]
     }
   ],
   "ga4Seven": {
-    "period": "2026-11-20〜26（JST、期間active/new別集計、放デイ11/21・23日別行なし）",
+    "period": "2026-11-23〜29 JST（期間active/new別集計、放デイ11/23日別行なし）",
     "corp": [
-      185,
-      167,
-      220,
-      358
+      194,
+      181,
+      228,
+      377
     ],
     "hoiku": [
-      65,
+      69,
       55,
-      72,
-      106
+      85,
+      125
     ],
     "after": [
-      18,
-      10,
+      17,
+      11,
       20,
       25
     ]
@@ -967,24 +1030,78 @@
         56,
         13.375
       ]
+    },
+    {
+      "date": "2026-11-25",
+      "corp": [
+        20,
+        408,
+        6.4951
+      ],
+      "hoiku": [
+        3,
+        158,
+        10.8165
+      ],
+      "after": [
+        0,
+        40,
+        13.75
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "corp": [
+        16,
+        351,
+        6.886
+      ],
+      "hoiku": [
+        3,
+        137,
+        11.3285
+      ],
+      "after": [
+        2,
+        34,
+        10.3529
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "corp": [
+        10,
+        210,
+        6.8143
+      ],
+      "hoiku": [
+        3,
+        120,
+        12.4417
+      ],
+      "after": [
+        0,
+        32,
+        13.8125
+      ]
     }
   ],
   "events": {
-    "date": "2026-11-26",
+    "date": "2026-11-29",
     "corp": [
-      2,
-      2,
       null,
+      1,
+      1,
       null
     ],
     "hoiku": [
-      2,
       1,
-      1,
+      null,
+      null,
       null
     ],
     "after": [
-      null,
+      1,
       null,
       null,
       null
@@ -1001,7 +1118,7 @@
   },
   "make": {
     "status": "unknown",
-    "detail": "11/27接続Gmail（11/15以降、Make公式送信元・6306695）該当通知未確認。正式通知先・History・Queue・担当受信UNKNOWN。最新site-smoke実ログ未取得。",
+    "detail": "11/30接続Gmail直近7日、Make公式送信元・6306695/trioland該当通知未確認。正式通知先・History・Queue・担当受信UNKNOWN。最新site-smoke実ログ未取得。",
     "ci": "https://github.com/t-ooku/trioland-social-publisher/actions/runs/45089003157"
   },
   "pdca": [
@@ -1009,11 +1126,11 @@
       "id": "HOIKU-UMEGAOKA-PRESELECT-20261127",
       "site": "hoiku",
       "priority": "P1",
-      "stage": "Do",
-      "status": "生成元main 6117c47 再取得一致、生成HTML・CI・本番未確認",
+      "stage": "Check",
+      "status": "11/30公開Webリンクから destination=umegaoka 付き相談フォーム到達確認。main生成HTML3CTAと選択肢/JS確認。実操作・CI未確認",
       "title": "梅ヶ丘園の見学CTAで希望園を引き継ぐ",
       "detail": "11/20〜26基準6PV/CTA2イベント、GSC確定7日2/28。既存visit_hrefのUME側のみ destination=umegaoka#form に変更。受付項目・通知先不変。",
-      "next": "本番GET・スマホ表示・事前選択確認後D0、7/14日比較。",
+      "next": "確認日D0=11/30、12/07・12/14評価。スマホ事前選択と外部有効見学受付を検証。",
       "owner": "Codex / GPT",
       "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-11-27-inquiry-pdca.md"
     },
@@ -1021,13 +1138,13 @@
       "id": "AFTER-HOME-FACILITY-CTA-20261126",
       "site": "after",
       "priority": "P1",
-      "stage": "Plan",
-      "status": "11/26 Cowork案受領、AS-03評価との混在を避け未実装",
+      "stage": "Do",
+      "status": "11/30 main cdf9efb 生成元1箇所修正・再取得一致。施設カード2枚に施設指定相談CTAを追加。生成・CI・本番未確認",
       "title": "放デイトップ施設カードに施設別見学・利用相談CTA",
-      "detail": "Cowork ACK a1d977f。既存施設詳細・電話を残す案。",
-      "next": "11/28 AS-03評価後、トップ基準値を取得して判断。",
+      "detail": "11/23〜29取得行トップ2PV、トップCTA行なし、サイト25PV/20sessions・CTA5/開始1/成功1、種別未判定。外部受付未照合。AS-03再評価後の別施策。",
+      "next": "生成HTML・CI・公開GETとスマホ確認後D0、D+7/D+14評価。施設・フォーム別実受付が分離できない点を記録。",
       "owner": "Codex / GPT",
-      "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-11-27-inquiry-pdca.md"
+      "link": "https://github.com/t-ooku/trioland-social-publisher/commit/cdf9efbb39d2be27cc9463bcc9d8b90516a2ed82"
     },
     {
       "id": "AFTER-COLUMN-CTA-20261126",
@@ -1109,9 +1226,9 @@
       "title": "でじるみ事業トップの検索説明文を変更しCTR評価",
       "owner": "Cowork（WordPress）／GPT（GSC検証）／Codex（公開検証）",
       "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-11-24-inquiry-pdca.md",
-      "status": "D+7確定比較：793表示7クリック0.88%→878表示9クリック1.03%。平均順位7.66→6.58。効果未判定",
+      "status": "変更後11/21〜27 PT 787表示8クリック1.02%。11/28未確定のためD+14完全比較未判定",
       "detail": "11/15本番でMeta descriptionのみ変更済み。11/15〜21 PTの完全な7日分は未確定。比較は11/08〜12と11/15〜19の各5日（日〜木）、meta以外のCTA・フォーム変更や順位変動を含み、因果断定しない。",
-      "next": "11/29 D+14、12/13 D+28。公開D0当日を含む同曜日7日、順位・他変更・少数クリックに注意。"
+      "next": "11/28確定後に同曜日14日比較、12/13 D+28。再編集しない。"
     },
     {
       "id": "THEME-SOURCE-PARITY-20261120",
@@ -1142,10 +1259,10 @@
       "site": "corp",
       "priority": "P0",
       "stage": "Check",
-      "status": "11/17送信エラーイベント2、11/18に1、11/19はイベント取得行なし。原因分類invalid/spam/mail_failedは未取得・解消未判定",
+      "status": "11/27新たに送信エラー2イベント（会社）。11/17・18にも計3イベント。エラー分類・配送影響は未判定",
       "title": "会社HP CF7のお問い合わせ送信エラーを原因別に調査",
       "detail": "GA4会社 /contact/：11/17成功4・エラー2、11/18成功3・エラー1（各イベント回数）。Windsorでerror_code取得不可。invalid/spam/mail_failed未分類。実外部受信・CVR未照合。既存WordPress正規ログで匿名分類が必要。",
-      "next": "Coworkが既存WordPress/CF7正規ログから匿名の原因種別・時刻・受付差を分類。フォーム変更や本番テスト送信はしない。",
+      "next": "Coworkの既存正規WP/CF7読取ログで匿名のinvalid/spam/mail_failed等の種別を確認。Windsor現行フィールドで分類取得不可。本番試験送信なし。",
       "owner": "Cowork（WordPress・原因分類）／GPT（成果判定）",
       "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/handoff/2026-11-18-cowork-pdca-feedback.md"
     },
@@ -1166,10 +1283,10 @@
       "site": "corp",
       "priority": "P1",
       "stage": "Check",
-      "status": "D+7 11/23比較：6施設ページPVは前7日44→後7日68、専用CF7ページ5PV。内部編集閲覧未除外・施設別実受付未照合で効果未判定",
+      "status": "D+14 後7日ずつ6施設PV 68→35（11/16〜22、11/23〜29）、前7日44。外部有効相談未照合、内部閲覧未除外で効果未判定",
       "title": "でじるみ6事業所の見学・利用相談CTAを生成元へ同期",
       "detail": "11/09〜15と11/16〜22（JST）の同曜日7日：6事業所ページ合計44→68PV（+24、約54.5%）。新規/digilumi-contact/は11/20〜21の計5PV。11/19に専用CF7 1166設置。イベントと自然受信の正味照合なし。CI #44979039651 successで6施設CTAと専用フォームHTTP200をGET確認（実送信なし）。",
-      "next": "11/30 D+14。同じ期間の実受付・施設区分と内部流入除外の可否を匿名で調べる。WPは評価中のため二重変更しない。",
+      "next": "現行を維持。施設別CTA/開始/実受付を匿名で確認、WP上書きなし。",
       "owner": "Cowork/所有者（11/16実公開）／GPT（11/17生成元修正）／Codex（GET・CI・公開検証）",
       "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-11-23-inquiry-pdca.md"
     },
@@ -1202,10 +1319,10 @@
       "site": "all",
       "priority": "P1",
       "stage": "Check",
-      "status": "11/26会社56PV、保育52PV/成功1、放デイ3PV、でじるみ16PV。外部実受付未照合",
+      "status": "11/29会社19PV/成功1、保育5PV、放デイ3PV。外部実受付未照合。GSC最新確定11/27 PT",
       "title": "3サイトPV・CTR・実問い合わせCVRの目的別PDCA",
       "detail": "確定GSC 11/20 PT：会社16/225 CTR7.11%、保育4/97 CTR4.12%、放デイ0/36。GA4 11/22：会社16session24PV、保育5session5PV、放デイ2session2PV。受信実例は11/21以前の報告であり、11/22の外部有効実案件に計上しない。",
-      "next": "11/28 CF7/AS-03、11/29でじるみmeta/コールセンター、11/30施設。",
+      "next": "会社エラー2の分類を優先、放デイトップCTA生成・公開確認、12/01採用導線評価。",
       "owner": "GPT（成果評価）／Cowork（UX）／Codex（測定）",
       "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-11-26-inquiry-pdca.md"
     },
@@ -1214,10 +1331,10 @@
       "site": "corp",
       "priority": "P1",
       "stage": "Check",
-      "status": "11/22所有者公開・11/23 Cowork ACK・11/24公開Web新title確認。生成元同期 main bff8d49。CI未確認・効果未判定",
+      "status": "11/27 PTまで確定。変更後11/22〜27の取得行 574表示0クリック、D+7の11/28未確定。効果未判定",
       "title": "会社事業ページの検索CTR改善",
       "detail": "変更前確定11/15〜21 PT 523表示0クリック・平均8.06位。D0=11/22、検索タイトルのみ改善。本番WP再配備なし。",
-      "next": "11/29 D+7、12/06 D+14、12/20 D+28（GSC確定待ち）で同曜日・同URL比較。評価までtitle/description/見出しを重ねて変更しない。",
+      "next": "11/28確定待ち、12/06 D+14、12/20 D+28。タイトルを重ねて変えない。",
       "owner": "Cowork（WordPress）／GPT（生成元の整合）／Codex（実測・公開監査）",
       "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-11-24-inquiry-pdca.md"
     },
@@ -1274,10 +1391,10 @@
       "site": "after",
       "priority": "P1",
       "stage": "Check",
-      "status": "11/23 D+14効果未判定（GA4欠測・外部実相談未照合）。追加した施設選択回帰GET検査 CI #45089003157 success。",
+      "status": "11/23〜29 サイト25PV・20sessions、CTA5/開始1/成功1。11/23日別行なし、実受付・種別未照合で効果未判定",
       "title": "空き状況から施設別の見学相談へ",
       "detail": "11/16〜22の放デイ26session/55PV/CTA11イベント/独自開始1/成功行なし。11/09開始前にGA4欠測・11/21日別行なしがあり、同曜日14日の完全比較不可。公開availabilityはlopp/compass別リンク、フォームJSは?facilityを選択に反映するソースあり。11/23既存site-smokeにロップ個別CTAとフォーム選択肢の回帰検査を追加（main 0b2b679、CI #45089003157 success（GET検査））。実ブラウザJSと送信は未確認。",
-      "next": "既存CIで施設リンク・選択肢の回帰検証を完了し、11/28改めて欠測状況・施設別匿名相談受付を確認。新しいCTAを重ねない。",
+      "next": "既存施設導線を維持。トップの別施策と区別し、施設別匿名受付・計測欠測を追跡。",
       "owner": "GPT（効果評価）／Codex（計測）／Cowork（UX）",
       "link": "https://github.com/t-ooku/trioland-social-publisher/actions/runs/45089003157"
     },
@@ -1298,10 +1415,10 @@
       "site": "corp",
       "priority": "P1",
       "stage": "Check",
-      "status": "D+7 11/21：会社フォーム開始16→28、送信成功13→13（同曜日7日）、外部実受付未照合・効果未判定",
+      "status": "11/30取得の公開Webで御社名任意・確認画面なしの説明確認。11/29開始1/成功1、11/27エラー2。D+14比較未完了・実受付未照合",
       "title": "個人相談時の「御社名」必須欄",
       "detail": "11/14御社名任意化D0。11/07〜13→11/14〜20のGA4はセッション204→255・PV364→460・CTA30→42・独自開始16→28・成功13→13・エラー3→3。11/19には別のCF7 15択/事業別受付改修も行われ、11/14単独効果を判定できない。",
-      "next": "D+14の11/28に同比較。Coworkは現行WPの正規ログで11/17エラー2・11/18エラー1の原因分類と匿名受付を照合。変更を重ねない。",
+      "next": "CF7匿名エラー分類、同曜日14日・受付照合を継続。再編集なし。",
       "owner": "Cowork（修正）／Codex（検証）",
       "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-11-21-inquiry-pdca.md"
     },
@@ -1322,10 +1439,10 @@
       "site": "corp",
       "priority": "P1",
       "stage": "Check",
-      "status": "11/26 Cowork ACKにより11/16相談ボタン公開済み、御社名任意化は11/14 CORP-01へ集約",
+      "status": "会社4施設ページ取得PV：11/09〜15 119→11/16〜22 100→11/23〜29 94。実受付未照合・効果未判定",
       "title": "駒沢大学園の検索流入を見学相談へ",
       "detail": "11/2〜8のGSCで該当施設ページ212表示24クリック、11/10 GA4で11PV。個人見学相談の導線を確認し、職員確認後に1施策を選ぶ。",
-      "next": "11/30会社施設CTA D+14評価、重複修正なし。",
+      "next": "11/16公開の導線を維持し施設別相談の匿名集計を照合。",
       "owner": "Cowork（UX）／Codex（実装検証）",
       "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/handoff/2026-11-11-cowork-corporate-inquiry-ux.md"
     },
@@ -1346,15 +1463,21 @@
       "site": "corp",
       "priority": "P1",
       "stage": "Plan",
-      "status": "11/26 16PV、7日93PV、部分月289PV、GSCページ別7日20/1061=1.89%、事業トップ8/823=0.97%。実受付未照合",
+      "status": "11/29 3PV、7日74PV、部分月315PV。GSCページ別7日19/1022。実受付未照合",
       "title": "会社HPの就労B型KPIを別枠で評価",
       "detail": "segments.digilumiに4区分用集計を保存。3ホスト合計に加算しない。フィルタ結果のページ別ユーザー/セッションは重複排除不可でnull。既存Worker画面は3サイト表示、4区分UI未確認。",
-      "next": "11/30施設別評価。Codexが4区分の画面と二重加算防止を実装/検証。",
+      "next": "4区分画面・二重加算防止の実装検証を継続。",
       "owner": "Codex（画面・計測）／Cowork（用件・動線）",
       "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-11-26-inquiry-pdca.md"
     }
   ],
   "history": [
+    {
+      "date": "11/30",
+      "title": "放デイトップの施設指定相談CTA",
+      "result": "生成元main反映・再取得一致。CI/生成/本番未確認。梅ヶ丘公開リンク到達確認。",
+      "link": "https://github.com/t-ooku/trioland-social-publisher/commit/cdf9efbb39d2be27cc9463bcc9d8b90516a2ed82"
+    },
     {
       "date": "11/27",
       "title": "梅ヶ丘園の見学導線改善・PR #18 main統合確認",
@@ -1513,6 +1636,7 @@
     }
   ],
   "warnings": [
+    "11/30取得元時刻08:39:50 JST（GA4/GSC日別）。GA4前日11/29 JST、GSC確定11/27 PT。行なしはnull、内部検証未除外、受付未照合。",
     "11/27 GA4 11/26 JST（取得元09:22:33）、GSC 11/24 PT確定（09:22:40 JST）。内部閲覧・外部実受付未照合。でじるみ会社内数、二重加算禁止。",
     "11/26流入元別セッション会社42≠41、保育28≠25、保育session_start23≠25。帰属未確定・構成比算出不可。",
     "11/01〜02 GA4欠測・11/03部分日、放デイ11/21・23日別行なし。",
@@ -1528,42 +1652,42 @@
     "管理者KPIのiPhoneでの認証成功とWorker最新表示は未確認。GitHubデータ反映とWorker公開表示を区別。"
   ],
   "ga4MTD": {
-    "period": "2026-11-03〜26（JST、11/01〜02欠測、11/03部分日、放デイ11/21・23行なし）",
+    "period": "2026-11-03〜29 JST（11/01〜02欠測、11/03部分日、放デイ11/21・23行なし）",
     "corp": [
-      569,
-      563,
-      748,
-      1299
+      633,
+      627,
+      831,
+      1433
     ],
     "hoiku": [
-      182,
-      132,
-      222,
-      325
+      208,
+      151,
+      257,
+      368
     ],
     "after": [
-      59,
-      36,
-      82,
-      131
+      66,
+      41,
+      90,
+      143
     ]
   },
   "gscSeven": {
-    "period": "2026-11-18〜24（PT、確定7日、表示加重順位）",
+    "period": "2026-11-21〜27 PT（確定7日、表示加重順位）",
     "corp": [
-      92,
-      1973,
-      6.7683738469
+      87,
+      1987,
+      6.758431454453951
     ],
     "hoiku": [
-      20,
-      833,
-      12.4886021609
+      19,
+      875,
+      12.47430685714286
     ],
     "after": [
-      6,
-      266,
-      12.1954815789
+      4,
+      260,
+      13.676915
     ]
   },
   "segments": {
@@ -1667,18 +1791,30 @@
         {
           "date": "2026-11-26",
           "pv": 16
+        },
+        {
+          "date": "2026-11-27",
+          "pv": 22
+        },
+        {
+          "date": "2026-11-28",
+          "pv": 1
+        },
+        {
+          "date": "2026-11-29",
+          "pv": 3
         }
       ],
       "ga4Seven": {
-        "period": "2026-11-20〜26 JST",
-        "pv": 93,
+        "period": "2026-11-23〜29 JST",
+        "pv": 74,
         "active": null,
         "new": null,
         "sessions": null
       },
       "ga4MTD": {
-        "period": "2026-11-03〜26 JST（部分月）",
-        "pv": 289,
+        "period": "2026-11-03〜29 JST（部分月）",
+        "pv": 315,
         "active": null,
         "new": null,
         "sessions": null
@@ -1737,24 +1873,42 @@
           "clicks": 1,
           "impressions": 152,
           "position": 7.1249914474
+        },
+        {
+          "date": "2026-11-25",
+          "clicks": 6,
+          "impressions": 169,
+          "position": 6.91123550295858
+        },
+        {
+          "date": "2026-11-26",
+          "clicks": 4,
+          "impressions": 196,
+          "position": 7.224466836734694
+        },
+        {
+          "date": "2026-11-27",
+          "clicks": 1,
+          "impressions": 124,
+          "position": 7.330635483870967
         }
       ],
       "gscSeven": {
-        "period": "2026-11-18〜24 PT",
-        "clicks": 20,
-        "impressions": 1061,
-        "position": 6.7907587182
+        "period": "2026-11-21〜27 PT",
+        "clicks": 19,
+        "impressions": 1022,
+        "position": 6.949117318987084
       },
       "events": {
-        "date": "2026-11-26",
+        "date": "2026-11-29",
         "cta": null,
         "start": null,
         "success": null,
         "external": null
       },
       "eventSeven": {
-        "cta": 2,
-        "start": 2,
+        "cta": null,
+        "start": null,
         "success": null,
         "external": null
       }
