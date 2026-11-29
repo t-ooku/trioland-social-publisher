@@ -735,7 +735,7 @@ def page_index():
       <li>送迎：{p["pickup"]}</li>
       <li>主な支援：{"／".join(p["supports"])}</li>
     </ul>
-    <div class="btnrow"><a class="btn sm accent" href="/{p["key"]}.html">施設の詳細</a><a class="btn sm outline" href="tel:{p["tel"].replace("-", "")}">{p["tel"]}</a></div>
+    <div class="btnrow"><a class="btn sm accent" href="/{p["key"]}.html">施設の詳細</a><a class="btn sm outline" href="/contact.html?facility={p["key"]}#form">見学・利用を相談する</a><a class="btn sm outline" href="tel:{p["tel"].replace("-", "")}">{p["tel"]}</a></div>
   </div>
 </article>'''
     return head(
