@@ -880,10 +880,10 @@ def page_facility(p, path, gallery, intro, about, active):
         f'<figure><img src="/assets/photos/{f}?v={V}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>'
         for f, alt, cap in gallery)
     about_html = "".join(f"<p>{para}</p>" for para in about)
-    # AS-01: コンパスマイルだけ、見学・空き状況の相談を直接フォームに案内する。
-    # facility=compass はフォーム既存JSが初期選択する。必須項目・送信先は変更しない。
+    # 施設ページの先頭相談CTAを直接フォームへ案内する（コンパスマイル・ロップ）。
+    # facility はフォーム既存JSが初期選択する。必須項目・送信先は変更しない。
     consult_label = "コンパスマイルの見学・空き状況を相談する" if p is COMPASS else "見学・利用のご相談"
-    consult_anchor = "#form" if p is COMPASS else ""
+    consult_anchor = "#form"
     return head(
         f"{p['full']}（{p['ward']}{p['town']}・{p['station']}駅）｜{SITE_NAME}",
         f"{p['full']}。{p['access'][0]}。〒{p['zip']} {p['addr']}。サービス提供時間 {p['hours']}。送迎{p['pickup']}。小学生〜高校生。見学・利用のご相談はお電話（{p['tel']}）またはフォームから。",
