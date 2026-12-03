@@ -823,7 +823,7 @@ def page_approach():
         f'<div class="card"><span class="num">{i+1}</span><h3>{t}</h3><p>{d}</p></div>'
         for i, (t, d) in enumerate(APPROACH_ITEMS))
     return head(
-        f"支援について｜{SITE_NAME}",
+        f"遊び中心の発達支援｜感覚統合・運動遊びを土台に（練馬区・豊島区）｜{SITE_NAME}",
         "感覚特性に寄り添い、遊びを中心に発達の土台へアプローチする放課後等デイサービスの支援の考え方。感覚統合療法・遊戯療法・運動療法・集団療育・個別療育。練馬区関町東のロップ、豊島区南長崎のコンパスマイル落合南長崎。",
         "/approach.html", ld, og_image="lopp-room.webp") + nav("/approach.html") + f'''
 <main>
@@ -951,7 +951,7 @@ def page_availability():
         f'<tr><th>{p["full"]}<br><span class="muted">{p["ward"]}{p["town"]}・{p["station"]}駅</span></th><td>{p["capacity"]}<br><a href="tel:{p["tel"].replace("-", "")}">{p["tel"]}</a>（営業時間 {p["open_hours"]}）</td></tr>'
         for p in FACILITIES)
     return head(
-        f"空き状況｜{SITE_NAME}",
+        f"練馬区・豊島区の空き状況｜{SITE_NAME}",
         "ロップ（練馬区関町東・武蔵関駅）・コンパスマイル落合南長崎（豊島区南長崎）の空き状況のご案内。曜日によって空きが異なります。最新の状況はお電話またはフォームでお問い合わせください。",
         "/availability.html", ld) + nav("/availability.html") + f'''
 <main>

@@ -1087,7 +1087,7 @@ FAQS = [
     ("入園料や給食費はかかりますか？",
      "駒沢大学園については、入園料0円・給食費は会費に含まれると案内されています。梅ヶ丘園の費用については園までお問い合わせください。"),
     ("園見学はできますか？",
-     '見学を受け付けています。<a href="/contact.html">見学・入園相談のページ</a>から、ご希望の園・入園希望時期・お子さまの月齢をお知らせください。お子さまと一緒のご見学も歓迎しています。'),
+     '見学を受け付けています。<a href="/contact.html#form">見学・入園相談のページ</a>から、ご希望の園・入園希望時期・お子さまの月齢をお知らせください。お子さまと一緒のご見学も歓迎しています。'),
     ("保育士・保育補助の求人はありますか？",
      '保育士・保育補助を募集しています。保育補助は無資格・未経験の方も対象です。詳しくは<a href="/recruit.html">採用情報のページ</a>をご覧ください。応募前の園見学も可能です。'),
 ]
@@ -1116,7 +1116,7 @@ def page_faq():
     <span class="badge">よくある質問</span>
     <h1>入園・見学について、<br>よくいただくご質問。</h1>
     <p class="lead">対象年齢や開園時間、企業主導型保育園と認可保育園の違い、年度途中の入園、給食や延長保育まで。保護者の方からよくいただくご質問をまとめました。ここに載っていないことも、お気軽にお問い合わせください。</p>
-    <div class="actions"><a class="btn pink" href="/contact.html">見学・入園相談をする</a></div>
+    <div class="actions"><a class="btn pink" href="/contact.html#form">見学・入園相談をする</a></div>
   </div>
 </section>
 
@@ -1129,7 +1129,7 @@ def page_faq():
   <h2>解決しないことは、直接おたずねください。</h2>
   <p class="lead">お子さまの月齢や生活リズム、ご家庭のご事情によって、お答えできることが変わります。園見学のときにその場でご質問いただくこともできます。</p>
   <div class="actions">
-    <a class="btn pink" href="/contact.html">見学・入園相談</a>
+    <a class="btn pink" href="/contact.html#form">見学・入園相談</a>
     <a class="btn outline" href="tel:{KOMA["tel"].replace("-","")}">駒沢大学園 {KOMA["tel"]}</a>
     <a class="btn outline" href="tel:{UME["tel"].replace("-","")}">梅ヶ丘園 {UME["tel"]}</a>
   </div>
