@@ -1162,6 +1162,126 @@
   },
   "pdca": [
     {
+      "id": "HOIKU-WEEKEND-HOURS-20261203",
+      "site": "hoiku",
+      "priority": "P1",
+      "title": "土日祝ガイドの営業時間1文を補完",
+      "stage": "Check",
+      "status": "公開GET 200・指定文字確認済み。D0=2026-12-03、効果未判定",
+      "detail": "/recruit/weekend-open-nursery-job-guide。実装前基準値：7日PV・cta_clickは未取得。commit ad357b6a、Build/Pages/site-smoke成功。",
+      "next": "12/10 D+7、12/17 D+14。同一定義のPV・CTAで確認。",
+      "owner": "Codex／Cowork",
+      "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-12-03-inquiry-pdca.md",
+      "d0": "2026-12-03",
+      "baseline": {
+        "status": "unavailable",
+        "reason": "WINDSOR_ACCOUNT_LIMIT",
+        "ga4Period": "2026-11-26〜12-02 JST",
+        "gscPeriod": "最新確定日未取得",
+        "note": "7日PV・cta_clickは未取得"
+      }
+    },
+    {
+      "id": "HOIKU-FAQ-FORM-20261203",
+      "site": "hoiku",
+      "priority": "P1",
+      "title": "FAQの相談リンク3つをフォーム位置へ",
+      "stage": "Check",
+      "status": "公開GET 200・指定文字確認済み。D0=2026-12-03、効果未判定",
+      "detail": "/faq。実装前基準値：7日PV・ページ別cta_clickは未取得。commit ad357b6a、Build/Pages/site-smoke成功。",
+      "next": "12/10 D+7、12/17 D+14。梅ヶ丘の施策とは入口別に評価。",
+      "owner": "Codex／Cowork",
+      "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-12-03-inquiry-pdca.md",
+      "d0": "2026-12-03",
+      "baseline": {
+        "status": "unavailable",
+        "reason": "WINDSOR_ACCOUNT_LIMIT",
+        "ga4Period": "2026-11-26〜12-02 JST",
+        "gscPeriod": "最新確定日未取得",
+        "note": "7日PV・ページ別cta_clickは未取得"
+      }
+    },
+    {
+      "id": "AFTER-APPROACH-TITLE-20261203",
+      "site": "after",
+      "priority": "P1",
+      "title": "支援ページtitleへ遊び中心・地域を明示",
+      "stage": "Check",
+      "status": "公開GET 200・指定文字確認済み。D0=2026-12-03、効果未判定",
+      "detail": "/approach。実装前基準値：GSC確定7/28日 表示・クリック・順位と7日PVは未取得。commit ad357b6a、Build/Pages/site-smoke成功。",
+      "next": "12/10・12/17・12/31。D+28までtitle/descriptionを再変更しない。",
+      "owner": "Codex／Cowork",
+      "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-12-03-inquiry-pdca.md",
+      "d0": "2026-12-03",
+      "baseline": {
+        "status": "unavailable",
+        "reason": "WINDSOR_ACCOUNT_LIMIT",
+        "ga4Period": "2026-11-26〜12-02 JST",
+        "gscPeriod": "最新確定日未取得",
+        "note": "GSC確定7/28日 表示・クリック・順位と7日PVは未取得"
+      }
+    },
+    {
+      "id": "AFTER-AVAILABILITY-TITLE-20261203",
+      "site": "after",
+      "priority": "P1",
+      "title": "空き状況ページtitleへ練馬区・豊島区を明示",
+      "stage": "Check",
+      "status": "公開GET 200・指定文字確認済み。D0=2026-12-03、効果未判定",
+      "detail": "/availability。実装前基準値：GSC確定7/28日 表示・クリック・順位と7日PVは未取得。commit ad357b6a、Build/Pages/site-smoke成功。",
+      "next": "12/10・12/17・12/31。D+28までtitle/descriptionを再変更しない。",
+      "owner": "Codex／Cowork",
+      "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-12-03-inquiry-pdca.md",
+      "d0": "2026-12-03",
+      "baseline": {
+        "status": "unavailable",
+        "reason": "WINDSOR_ACCOUNT_LIMIT",
+        "ga4Period": "2026-11-26〜12-02 JST",
+        "gscPeriod": "最新確定日未取得",
+        "note": "GSC確定7/28日 表示・クリック・順位と7日PVは未取得"
+      }
+    },
+    {
+      "id": "HOIKU-NURSE-DESC-20261203",
+      "site": "hoiku",
+      "priority": "P1",
+      "title": "看護師ガイドの検索説明文を具体化",
+      "stage": "Check",
+      "status": "公開GET 200・指定文字確認済み。D0=2026-12-03、効果未判定",
+      "detail": "/recruit/nurse-nursery-application-motivation-guide。実装前基準値：GSC確定7日は未取得。11/16〜22 PT参考71表示・1クリック・13.69位。commit ad357b6a、Build/Pages/site-smoke成功。",
+      "next": "12/10・12/17・12/31。D+28までtitle/descriptionを再変更しない。",
+      "owner": "Codex／Cowork",
+      "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-12-03-inquiry-pdca.md",
+      "d0": "2026-12-03",
+      "baseline": {
+        "status": "unavailable",
+        "reason": "WINDSOR_ACCOUNT_LIMIT",
+        "ga4Period": "2026-11-26〜12-02 JST",
+        "gscPeriod": "最新確定日未取得",
+        "note": "GSC確定7日は未取得。11/16〜22 PT参考71表示・1クリック・13.69位"
+      }
+    },
+    {
+      "id": "HOIKU-SETAGAYA-LINKS-20261203",
+      "site": "hoiku",
+      "priority": "P1",
+      "title": "世田谷ガイドから関連3ガイドへのリンク追加",
+      "stage": "Check",
+      "status": "公開GET 200・指定文字確認済み。D0=2026-12-03、効果未判定",
+      "detail": "/recruit/setagaya-hoikushi-job-guide。実装前基準値：7日PV/CTA・リンク先3本の7日PVは未取得。commit ad357b6a、Build/Pages/site-smoke成功。",
+      "next": "12/10 D+7、12/17 D+14。元ガイドのCTAが減っていないかも確認。",
+      "owner": "Codex／Cowork",
+      "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-12-03-inquiry-pdca.md",
+      "d0": "2026-12-03",
+      "baseline": {
+        "status": "unavailable",
+        "reason": "WINDSOR_ACCOUNT_LIMIT",
+        "ga4Period": "2026-11-26〜12-02 JST",
+        "gscPeriod": "最新確定日未取得",
+        "note": "7日PV/CTA・リンク先3本の7日PVは未取得"
+      }
+    },
+    {
       "id": "DAILY-REPORT-RECOVERY-20261203",
       "site": "all",
       "priority": "P0",
@@ -1535,6 +1655,12 @@
     }
   ],
   "history": [
+    {
+      "date": "12/03",
+      "title": "Cowork待機6件を順番どおり公開確認",
+      "result": "指定8か所を置換。6ページGET 200・D0=12/03。評価中28枚不変。基準値未取得・効果未判定。",
+      "link": "https://github.com/t-ooku/trioland-social-publisher/commit/ad357b6aa4b053a893c2199745392536f94c2406"
+    },
     {
       "date": "12/03",
       "title": "日報とKPI運用記録を再開",
