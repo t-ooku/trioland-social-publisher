@@ -34,16 +34,19 @@ function $(id){return document.getElementById(id);}
 function safe(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function num(n){return n==null?'未取得':Number(n).toLocaleString('ja-JP');}
 function site(k){return D.sites.find(function(s){return s.id===k;});}
-function ga(k){return PERIOD==='day'?D.ga4Series[D.ga4Series.length-1][k]:D.ga4Seven[k];}
-function gsc(k){var ss=PERIOD==='day'?D.gscSeries.slice(-1):D.gscSeries.slice(-7);var a=ss.map(function(x){return x[k];}).filter(Boolean),c=0,i=0,p=0;a.forEach(function(r){c+=r[0];i+=r[1];p+=r[1]*r[2];});return {clicks:c,impressions:i,position:i?p/i:null,ctr:i?((100*c/i).toFixed(1)+'%'):'—'};}
+function dataBlocked(){return D.dataAvailability&&D.dataAvailability.status==='blocked';}
+function ga(k){if(dataBlocked())return null;return PERIOD==='day'?D.ga4Series[D.ga4Series.length-1][k]:D.ga4Seven[k];}
+function gsc(k){if(dataBlocked())return {clicks:null,impressions:null,position:null,ctr:'未取得'};var ss=PERIOD==='day'?D.gscSeries.slice(-1):D.gscSeries.slice(-7);var a=ss.map(function(x){return x[k];}).filter(Boolean),c=0,i=0,p=0;a.forEach(function(r){c+=r[0];i+=r[1];p+=r[1]*r[2];});return {clicks:c,impressions:i,position:i?p/i:null,ctr:i?((100*c/i).toFixed(1)+'%'):'—'};}
 function card(label,amount,note,primary){return '<div class="card'+(primary?' primary':'')+'"><small>'+safe(label)+'</small><strong>'+safe(amount)+'</strong><em>'+safe(note)+'</em></div>';}
 function refresh(){
  var ks=SITE==='all'?D.sites.map(function(s){return s.id;}):[SITE],gaVals=ks.map(ga),gs=ks.map(gsc),all=SITE==='all';
  var ses=gaVals.reduce(function(t,g){return t+(g?g[2]:0);},0),pv=gaVals.reduce(function(t,g){return t+(g?g[3]:0);},0),click=gs.reduce(function(t,g){return t+g.clicks;},0);
+ if(dataBlocked()){ses=null;pv=null;click=null;}
  var au=all?'サイト別':num(gaVals[0]&&gaVals[0][0]);
  $('cards').innerHTML=card('真正な外部問い合わせ','未照合','受付台帳との照合が必要',true)+card('アクティブユーザー',au,all?'ホスト間の重複未判定':'GA4で計測')+card('セッション',num(ses),all?'各ホストの合算':'GA4')+card('ページ閲覧',num(pv),'PV（延べ）')+card('検索クリック',num(click),'GSC確定・米国太平洋時間');
  $('dateLabel').textContent=PERIOD==='day'?'GA4：'+D.ga4Date+'（JST）／ GSC：'+D.gscDate+'（PT）':'GA4：'+D.ga4Seven.period+'／ GSC：最新確定7日';
  $('gscTitle').textContent='GSC最終確定日：'+D.gscDate+'（PT）';
+ if(dataBlocked()){$('dateLabel').textContent='最新値：未取得（取得制限）／過去の最終取得：GA4 '+D.ga4Date+' JST・GSC '+D.gscDate+' PT。グラフは過去の実測値です。';$('gscTitle').textContent='最新GSC確定日：未取得（過去の最終取得 '+D.gscDate+' PT）';}
  var trs=[];D.sites.forEach(function(s){var g=ga(s.id),p=gsc(s.id);trs.push('<tr><td><a href="'+safe(s.url)+'" target="_blank" rel="noopener">● '+safe(s.name)+'</a></td><td>'+num(g&&g[0])+'</td><td>'+num(g&&g[2])+'</td><td>'+num(g&&g[3])+'</td><td>'+num(p.impressions)+'</td><td>'+num(p.clicks)+'</td><td>'+safe(p.ctr)+'</td><td>'+(p.position==null?'—':p.position.toFixed(2))+'</td><td><span class="tag amber">未照合</span></td></tr>');});$('siteTable').innerHTML=trs.join('');
  var keys=ks,rows=D.ga4Series,W=680,H=205,margin=30,max=10;
  rows.forEach(function(r){keys.forEach(function(k){if(r[k])max=Math.max(max,r[k][3]);});});
@@ -54,8 +57,8 @@ function refresh(){
  rows.forEach(function(r,i){if(!r[k]){flush();return;}var v=r[k][3],cx=x(i),cy=y(v);segments.push(cx+','+cy);pts.push('<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#fff" stroke="'+s.color+'" stroke-width="2"><title>'+safe(s.name)+' '+safe(r.date)+' '+v+'PV</title></circle>');});flush();parts=parts.concat(pts);});
  $('trend').innerHTML='<svg viewBox="0 0 680 205" role="img" aria-label="日別ページ閲覧グラフ">'+parts.join('')+'</svg>';
  $('legend').innerHTML=keys.map(function(k){var s=site(k);return '<span><b style="background:'+s.color+'"></b>'+safe(s.name)+'</span>';}).join('');
- var events=keys.map(function(k){return D.events[k];}),labels=['CTAクリック','フォーム開始','送信成功イベント','外部実問い合わせ'],names=['cta','form','success','real'],bars=[];
- labels.forEach(function(label,i){var known=events.filter(function(e){return e[i]!=null;}),count=known.reduce(function(t,e){return t+e[i];},0),partial=known.length!==events.length;bars.push([label,i===3?'未照合':partial?'一部未取得':num(count),count]);});
+ var events=keys.map(function(k){return dataBlocked()?[null,null,null,null]:D.events[k];}),labels=['CTAクリック','フォーム開始','送信成功イベント','外部実問い合わせ'],names=['cta','form','success','real'],bars=[];
+ labels.forEach(function(label,i){var known=events.filter(function(e){return e[i]!=null;}),count=known.reduce(function(t,e){return t+e[i];},0),partial=known.length!==events.length;bars.push([label,i===3?'未照合':!known.length?'未取得':partial?'一部未取得':num(count),count]);});
  var mx=Math.max(1,...bars.map(function(b){return b[2];}));
  $('funnel').innerHTML=bars.map(function(b){return '<div class="barrow"><span>'+safe(b[0])+'</span><div class="track"><div class="fill" style="width:'+(b[1]==='未照合'?0:Math.round(b[2]/mx*100))+'%"></div></div><strong>'+safe(b[1])+'</strong></div>';}).join('');
  $('tasks').innerHTML=D.pdca.filter(function(t){return SITE==='all'||t.site==='all'||t.site===SITE;}).map(function(t){return '<article class="task"><div class="taskhead"><span class="tag">'+safe(t.priority)+'</span><b>'+safe(t.title)+'</b><span class="tag amber">'+safe(t.status)+'</span></div><p>'+safe(t.detail)+'</p><div class="stepper">'+['Plan','Do','Check','Act'].map(function(st){return '<span class="'+(st===t.stage?'current':'')+'">'+st+'</span>';}).join('')+'</div><div class="next"><strong>次の実行：</strong>'+safe(t.next)+'</div><div class="taskfoot"><span>'+safe(t.owner)+'</span><a href="'+safe(t.link)+'" target="_blank" rel="noopener">証拠・詳細 ↗</a></div></article>';}).join('');

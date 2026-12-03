@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-03",
   "ga4Date": "2026-11-30",
   "gscDate": "2026-11-28",
   "ga4Timezone": "Asia/Tokyo",
@@ -1162,6 +1162,18 @@
   },
   "pdca": [
     {
+      "id": "DAILY-REPORT-RECOVERY-20261203",
+      "site": "all",
+      "priority": "P0",
+      "title": "日報・KPI更新を再開（数値取得は停止中）",
+      "stage": "Do",
+      "status": "12/03台帳更新。既存日報を再開済み（次回12/04 08:30 JST）。数値取得は制限中。",
+      "detail": "12/02・12/03の欠落日報を新しい実測値であるかのように補完しない。Windsorは8接続/Free上限1で読み取り停止。GA4 11/30・GSC11/28までの過去実測は履歴として保持。",
+      "next": "既存日報だけを再開し、新規タスクなし。取得制限中の新しい値は未取得、外部実受付は未照合。",
+      "owner": "Codex",
+      "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-12-03-inquiry-pdca.md"
+    },
+    {
       "id": "AFTER-LOPP-HERO-ANCHOR-20261201",
       "site": "after",
       "priority": "P1",
@@ -1214,10 +1226,10 @@
       "site": "hoiku",
       "priority": "P1",
       "stage": "Do",
-      "status": "11/25 Cowork公開記録、11/26公開GETで採用ページ到達・採用フォーム確認。CI・#form実操作未確認",
+      "status": "D+7：11/25〜12/01 JSTの一覧PV/cta_clickは未取得、効果未判定",
       "title": "求人コラム一覧の園見学CTAを採用フォームへ",
       "detail": "Cowork 11/23 ACK、/column の本文ボタンだけ /contact.html→/recruit.html#form。変更前11/18〜24一覧PV取得行なし。項目/受信先は不変。",
-      "next": "D0=11/25（Cowork記録）、D+7 12/02、D+14 12/09",
+      "next": "Windsor再取得可能後に同定義で追跡。12/09 D+14まで変更を重ねない。",
       "owner": "Codex",
       "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-11-26-inquiry-pdca.md"
     },
@@ -1298,10 +1310,10 @@
       "site": "hoiku",
       "priority": "P1",
       "stage": "Check",
-      "status": "D+7途中：GSC確定同曜日5日取得行39表示1クリック→30表示0クリック。前期間11/14行なし、後7日未確定・効果未判定",
+      "status": "12/02 D+14を12/03再取得試行：Windsor利用上限で未取得、効果未判定",
       "title": "保育トップの保護者向け検索説明文",
       "detail": "11/16更新meta descriptionは11/18 site-smoke #44204448506 attempt2の公開GETで一致。GSC11/09〜15の保育トップ65表示1クリック（CTR1.54%）、平均5.66位。変更後の検索CTR効果は未判定。",
-      "next": "確定7日が揃ってから再評価、12/02 D+14、12/16 D+28。再編集しない。",
+      "next": "GSCページ別・確定11/18〜12/01 PTの表示/クリック/平均順位を取得可能になってから評価。12/16まで題・説明文を変更しない。",
       "owner": "Codex（公開確認）／Cowork（文案）／GPT（PDCA）",
       "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-11-25-inquiry-pdca.md"
     },
@@ -1322,10 +1334,10 @@
       "site": "hoiku",
       "priority": "P1",
       "stage": "Check",
-      "status": "D+7取得行：対象6記事14→5PV、実応募/採用CTA分類未照合・効果未判定",
+      "status": "D+14：11/25〜12/01 JSTの同じ6本PVは未取得。参考14→5PVは過去の取得値。効果未判定",
       "title": "保育コラムの採用前見学CTAのリンク不具合を修正",
       "detail": "旧href=#formは記事内に対応するform IDがなく、採用前見学が開けない状態。build_site.py column_ctaだけ/recruit.html#formへ修正。11/18 Build site #44204413441 success、site-smoke #44204448506 attempt2で新リンクと実フォームを公開GET確認。11/11〜17の既存コラム個別ページ5本で計14PV、残り1本は取得行なし。採用有効実受付は未照合。",
-      "next": "12/02 D+14。同じ6記事、一覧改修は別施策として扱う。",
+      "next": "6本と一覧を分離して同期間PVを追跡。12/09まで再編集しない。",
       "owner": "GPT（修正）／Codex（既存Buildと公開検査）／Cowork（実機UX・結果）",
       "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-11-25-inquiry-pdca.md"
     },
@@ -1524,6 +1536,12 @@
   ],
   "history": [
     {
+      "date": "12/03",
+      "title": "日報とKPI運用記録を再開",
+      "result": "Windsorの利用上限で新しい数値は未取得。履歴値を保持し、最新値として表示しない。",
+      "link": "https://github.com/t-ooku/trioland-social-publisher/blob/main/docs/seo/2026-12-03-inquiry-pdca.md"
+    },
+    {
       "date": "12/01",
       "title": "ロップ先頭相談CTAのフォーム直接遷移",
       "result": "main生成元・HTML更新。CI/公開未確認、効果未判定",
@@ -1693,6 +1711,7 @@
     }
   ],
   "warnings": [
+    "12/03 GA4/GSC読取停止：Free上限1に対し8接続。前日12/02・7日11/26〜12/02・12月累計・最新GSC確定日・施策ページ別指標は未取得。最終取得済みGA411/30/GSC11/28は履歴であり最新値ではない。",
     "11/30取得元時刻08:39:50 JST（GA4/GSC日別）。GA4前日11/29 JST、GSC確定11/27 PT。行なしはnull、内部検証未除外、受付未照合。",
     "11/27 GA4 11/26 JST（取得元09:22:33）、GSC 11/24 PT確定（09:22:40 JST）。内部閲覧・外部実受付未照合。でじるみ会社内数、二重加算禁止。",
     "11/26流入元別セッション会社42≠41、保育28≠25、保育session_start23≠25。帰属未確定・構成比算出不可。",
@@ -1981,5 +2000,16 @@
         "external": null
       }
     }
+  },
+  "dataAvailability": {
+    "status": "blocked",
+    "attemptedOn": "2026-12-03",
+    "requestedGa4Date": "2026-12-02",
+    "requestedGa4Seven": "2026-11-26〜12-02 JST",
+    "requestedGa4MTD": "2026-12-01〜12-02 JST",
+    "reasonCode": "WINDSOR_ACCOUNT_LIMIT",
+    "detail": "Windsor.ai Free上限1アカウントに対し8接続のため読み取り停止。新しい数値・最新GSC確定日は未取得。",
+    "lastObservedGa4Date": "2026-11-30",
+    "lastObservedGscDate": "2026-11-28"
   }
 }
