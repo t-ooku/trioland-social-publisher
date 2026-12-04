@@ -108,10 +108,19 @@
       nurserySelect.value = requestedNursery;
     }
   }
+  // 採用ページの求人カードの「この求人に応募・相談する」で、希望職種と雇用形態を選んだ状態にする
+  document.querySelectorAll("[data-pick-job]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var job = form.querySelector('[name="jobType"]'), emp = form.querySelector('[name="employment"]');
+      if (job) job.value = a.getAttribute("data-pick-job");
+      if (emp) emp.value = a.getAttribute("data-pick-emp");
+    });
+  });
   var status = form.querySelector(".form-status");
   var button = form.querySelector("button[type=submit]");
   var MESSAGES = {
     NAME_REQUIRED: "お名前をご記入ください。",
+    EMPLOYMENT_REQUIRED: "希望する雇用形態を選んでください（未定の方は「まだ決めていない・相談したい」）。",
     CONTACT_REQUIRED: "メールアドレスか電話番号のどちらかをご記入ください。",
     INVALID_EMAIL: "メールアドレスの形式をご確認ください。",
     MESSAGE_REQUIRED: "ご相談内容をご記入ください。",
@@ -139,8 +148,15 @@
     if (data.destination === "recruit") {
       var details = [];
       if (data.jobType) details.push("希望職種：" + data.jobType);
+      if (data.employment) details.push("希望する雇用形態：" + data.employment);
       if (data.facility) details.push("希望園：" + data.facility);
       if (details.length) data.message = details.join(" ／ ") + " ／ " + data.message;
+    }
+    var employmentField = form.querySelector('[name="employment"]');
+    if (data.destination === "recruit" && employmentField && !data.employment) {
+      show(MESSAGES.EMPLOYMENT_REQUIRED, "error");
+      employmentField.focus();
+      return;
     }
     button.disabled = true;
     show("送信しています…", "sending");
