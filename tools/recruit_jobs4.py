@@ -32,6 +32,9 @@ def load(path):
 
 
 DATA = load(pathlib.Path(__file__).with_name("recruit_jobs4.txt"))
+# 2026-12-04 追加：保育士の入社祝い金（recruit_jobs4_bonus.txt。求人4枠のあとに当てる）
+for _name, _pairs in load(pathlib.Path(__file__).with_name("recruit_jobs4_bonus.txt")).items():
+    DATA.setdefault(_name, []).extend(_pairs)
 DONE = 'id="f-employment"'
 
 
