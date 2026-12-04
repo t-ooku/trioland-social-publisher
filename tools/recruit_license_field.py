@@ -58,6 +58,9 @@ def main(root):
     if not forms or any('id="f-license"' not in f.read_text(encoding="utf-8") for f in forms):
         raise SystemExit("recruit form without the license field")
     print(f"recruit license field: {changed} pages updated, {len(forms)} recruit forms checked")
+    # 2026-12-04 求人4枠と「希望する雇用形態」（tools/recruit_jobs4.py）。このあとに当てる。
+    import recruit_jobs4
+    recruit_jobs4.main(root)
 
 
 if __name__ == "__main__":
