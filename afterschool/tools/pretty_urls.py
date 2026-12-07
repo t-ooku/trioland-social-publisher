@@ -19,6 +19,9 @@ def pretty(text):
 
 
 def main():
+    # 2026-12-07 見学の希望日・受給者証の案内ページ（tools/cv_patch.py）。.html のリンクのまま当ててから、ここでそろえる。
+    import cv_patch
+    cv_patch.main()
     files = sorted(SITE.rglob("*.html")) + [SITE / "sitemap.xml"]
     changed = 0
     for f in files:
