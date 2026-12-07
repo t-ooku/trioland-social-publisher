@@ -162,6 +162,17 @@
         <input id="f-area" name="area" data-req placeholder="例：練馬区関町北 / 豊島区南長崎"></div>
       <p class="hint">送迎の可否を確認するために伺います。番地までは不要です。</p>
     </div>
+    <div class="row use-only">
+      <div class="field"><label for="f-visit1">見学の希望日（第1希望・任意）</label>
+        <input id="f-visit1" name="visit1" type="date"></div>
+      <div class="field"><label for="f-visit2">見学の希望日（第2希望・任意）</label>
+        <input id="f-visit2" name="visit2" type="date"></div>
+    </div>
+    <div class="use-only">
+      <div class="field"><label for="f-visittime">ご希望の時間帯（任意）</label>
+        <select id="f-visittime" name="visittime"><option value="">選択してください</option><option value="平日の午後">平日の午後</option><option value="土日祝・長期休み">土日祝・長期休み</option><option value="いつでもよい・相談したい">いつでもよい・相談したい</option></select></div>
+      <p class="hint">見学の日時は、事業所から折り返しご連絡して決めます。受給者証がまだの方も、見学・ご相談できます。</p>
+    </div>
 
     <div class="row recruit-only" hidden>
       <div class="field"><label for="f-jobtype">希望職種 <span class="req">必須</span></label>
@@ -231,6 +242,8 @@
       ? "例：平日の午後に週3日勤務を希望します。見学もしたいです。"
       : "例：見学を希望します。受給者証は申請中です。";
   }
+  var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  form.querySelectorAll('input[type="date"]').forEach(function (el) { el.min = today; });
   kind.addEventListener("change", syncKind);
   syncKind();
   form.addEventListener("submit", function (event) {
@@ -257,6 +270,14 @@
       ["jobType", "age", "gender", "experience", "license", "employment"].forEach(function (k) { delete data[k]; });
     }
     if (recruit) { ["grade", "school", "area"].forEach(function (k) { delete data[k]; }); }
+    var visit = [];
+    if (!recruit) {
+      if (data.visit1) visit.push("第1希望 " + data.visit1);
+      if (data.visit2) visit.push("第2希望 " + data.visit2);
+      if (data.visittime) visit.push("時間帯 " + data.visittime);
+      if (visit.length) data.message = "見学の希望：" + visit.join("／") + (data.message ? " ／ " + data.message : "");
+    }
+    delete data.visit1; delete data.visit2; delete data.visittime;
     delete data.kind; delete data.agree;
     button.disabled = true;
     show("送信しています…", "sending");
