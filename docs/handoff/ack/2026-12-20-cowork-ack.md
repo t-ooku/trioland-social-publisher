@@ -18,8 +18,8 @@
   - 構造化データの給与の数字（`baseSalary`）：月給 310,500円は手当をふくむ額で、試用期間中は 289,000円。機械むけに「基本の給与」としてどの額を出すかは、所有者が決めること。今日は入れていない（放課後デイの `job_ld` と同じ考え方）。ページの文と、構造化データの説明文には、採用ページと同じ給与の文をそのまま入れた。
   - 締切（`validThrough`）：締切が決まっていないので入れない（Google の案内どおり）。
   - 園のページ（`/komazawa`・`/umegaoka`）へのリンク：`/umegaoka` が評価中なので、入口を足さない。
-  - 電話番号：採用ページに、採用の電話の案内が無いので足さない。
-- 評価中のページには当たらない（新しいページ）。CI が求人ガイド一覧（`/recruit/`）にカードを2枚足すが、これは求人コラムの公開のたびに起きているのと同じ動き。
+  - 電話番号：採用ページの本文に、電話での応募の案内が無いので足さない。
+- 評価中のページには当たらない（新しいページ）。CI が求人ガイド一覧（`/recruit/`）にカードを2枚足すが、これは求人ガイドを1本足すたびに起きるのと同じ動き（一覧は評価中のページではない）。
 - 優先順どおりに見た結果：①Codex からの新しい依頼は無い。②③は新しい数字が無い（12/01 からあと未取得）。課題B の案（B-1・B-2）は出し終えていて公開待ちなので、きのうの記録の順番どおり A-1 を書いた。
 
 ## 現行→案
@@ -35,7 +35,8 @@
 
 - 文字数は道具で数えた。
 - ページの中身（上から）：見出し → ひとこと → ボタン「応募・相談フォームへ」（`/recruit.html#form`）→ 募集要項（職種・雇用形態・勤務地・給与・勤務時間・休日・仕事内容・応募資格・待遇）→ 掲載日と「条件は2026年11月時点の内容です（採用ページと同じ内容）」→ 園について → 応募のしかた → 応募の囲み（ほかの求人ガイドと同じもの）→ もう一方の園の求人と採用ページへのリンク。
-- 構造化データの項目：`title`（保育士）、`description`（ページに見えている募集要項と同じ文）、`datePosted`、`employmentType`（FULL_TIME）、`identifier`、`hiringOrganization`（トリオキャリア株式会社）、`jobLocation`（園の名前と住所）、`directApply`（true）。
+- 構造化データの項目：`title`（保育士）、`description`（ページに見えている募集要項と同じ文）、`datePosted`、`employmentType`（FULL_TIME）、`identifier`、`hiringOrganization`（トリオキャリア株式会社。採用ページのいちばん下の「運営：トリオキャリア株式会社」と同じ）、`jobLocation`（園の名前と住所）、`directApply`（true）。
+  - `directApply` は「このページから、むだな手順なしで応募できる」という印。ボタンを1回押して、フォームに1回入力すれば送れるので true にした。なくてもよい項目なので、Codex が合わないと見たら、この項目だけ消してよい。
 - **そのまま置けるファイルを、このフォルダに2つ置いた**（中身は HTML。まちがって公開されないように、名前の最後を `.txt` にしてある）：
   - `docs/handoff/ack/2026-12-20-a1-job-hoikushi-fulltime-komazawa.html.txt`（8,179 バイト）
   - `docs/handoff/ack/2026-12-20-a1-job-hoikushi-fulltime-umegaoka.html.txt`（8,011 バイト）
@@ -63,7 +64,7 @@
   - かならず要る項目は5つ（`datePosted`・`description`・`hiringOrganization`・`jobLocation`・`title`）。案の2枚には5つとも入っている（道具で確かめた）。
   - 構造化データに書いたことは、ページにも見えていること。`title` は職種名だけ。締切が無い・分からないときは `validThrough` を入れない。
   - 募集を終えた求人を残さない（消すか、`validThrough` を過ぎた日にする）。
-- 保育サイトの今の構造化データ：`JobPosting` は 0 か所（リポジトリの中で `JobPosting` があるのは、放課後デイの `afterschool/build_site.py` と `afterschool/site/recruit.html` だけ）。
+- 保育サイトの今の構造化データ：`JobPosting` は 0 か所（コードと公開ページの中で `JobPosting` があるのは、放課後デイの `afterschool/build_site.py` と `afterschool/site/recruit.html` だけ）。
 - **手元で CI と同じ手順を回した**（リポジトリの写しに2枚を置いて、`recruit-sitemap.yml` の「サイトマップと一覧」の処理・`tools/recruit_quality.py`・`tools/normalize_public_urls.py` を順に実行。本番には何も出していない）：
   - 変わったのは、新しい2枚・`site/recruit/index.html`（カード2枚が足される）・`site/sitemap.xml`（URL 2つが足される）だけ。**今ある求人ガイド 121本と、`recruit.html`・`komazawa.html`・`umegaoka.html` などは1バイトも変わらない。**
   - `recruit_quality.py` は通った（応募フォームへのリンクあり。応募の囲みは1つのまま）。新しい2枚に足されたのは GA4 のタグだけ。`normalize_public_urls.py` は検査エラー 0。canonical は `.html` なしの URL。
